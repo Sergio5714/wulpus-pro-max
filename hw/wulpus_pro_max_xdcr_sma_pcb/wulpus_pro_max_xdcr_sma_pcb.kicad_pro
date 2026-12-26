@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "0.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -645,13 +645,18 @@
       {
         "filename": "wulpus_pro_max_xdcr_sma_pcb.kicad_sch",
         "name": "wulpus_pro_max_xdcr_sma_pcb",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "75a35044-b934-4eac-aeb6-000000000001"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "75a35044-b934-4eac-aeb6-000000000001",
+      "wulpus_pro_max_xdcr_sma_pcb"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
