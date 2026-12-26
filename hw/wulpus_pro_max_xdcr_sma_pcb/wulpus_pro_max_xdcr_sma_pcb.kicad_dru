@@ -142,6 +142,16 @@
 (condition "A.isPlated() && A.Type != 'Via' && B.Type == 'track'"))
 
 # ----------------------------------- Board Outlines (PICK ONE) -------------------------------------
+(rule "Default copper to routed edge"
+(constraint edge_clearance (min 0.5mm)))
+
+# J5's drawing places its solder lands at the mating edge. This exception
+# applies to the connector pads only; routed copper still needs edge clearance.
+(rule "J5 edge-launch lands"
+(constraint edge_clearance (min 0mm))
+(severity ignore)
+(condition "(A.Type == 'Pad' && A.memberOfFootprint('J5')) || (B.Type == 'Pad' && B.memberOfFootprint('J5'))"))
+
 #Default Routed Edge Clearance
 (rule "Trace to Outline"
 (constraint edge_clearance (min 0.3mm))
