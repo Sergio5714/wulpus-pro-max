@@ -172,3 +172,9 @@
 (constraint silk_clearance (min 0.15mm))
 (layer outer)
 (condition "A.Type == 'pad' && (B.Type == 'text' || B.Type == 'graphic')"))
+
+(rule "SMA traces to outer copper pours"
+  (layer outer)
+  (condition "A.Type == 'Track' && B.Type == 'Zone' && (A.NetName == '/SMA_J5' || A.NetName == '/SMA_J6')")
+  (constraint clearance (min 0.60mm))
+)
