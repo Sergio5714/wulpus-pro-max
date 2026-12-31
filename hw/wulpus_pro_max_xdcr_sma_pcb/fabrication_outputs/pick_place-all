@@ -1,0 +1,14 @@
+### Footprint positions - created on 2026-12-31T10:37:29 ###
+### Printed by KiCad version 10.0.3
+## Unit = mm, Angle = deg.
+## Side : All
+# Ref     Val                  Package                                                PosX       PosY       Rot  Side
+J1        DF40C-40DP-0.4V(51)  Hirose_DF40C-40DP-0.4V_2x20-1MP_P0.4mm             101.2500   -92.0000    0.0000  bottom
+J2        DF40C-40DP-0.4V(51)  Hirose_DF40C-40DP-0.4V_2x20-1MP_P0.4mm             101.2500  -108.0000  180.0000  bottom
+J6        CONSMA001-SMD-G-T    SMA_TE_CONSMA001-SMD-G-T_Vertical                  116.9500   -99.9750  180.0000  bottom
+R2        0R                   R_1206_3216Metric                                  112.1750  -105.4250    0.0000  bottom
+J3        DF52-16S-0.8H(21)    Hirose_DF52-16S-0.8H_1x16-1MP_P0.80mm_Horizontal   101.2500   -92.0000  180.0000  top
+J4        DF52-16S-0.8H(21)    Hirose_DF52-16S-0.8H_1x16-1MP_P0.80mm_Horizontal   101.2500  -108.0000    0.0000  top
+J5        CONSMA020.042-G      SMA_TE_CONSMA020.042-G_EdgeMount                   127.5000  -100.0000    0.0000  top
+R1        0R                   R_1206_3216Metric                                  115.0250   -95.0000    0.0000  top
+## End

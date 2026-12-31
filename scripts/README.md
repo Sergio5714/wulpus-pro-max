@@ -238,35 +238,20 @@ CCS installation directory, pass `--ti-compiler-dir PATH` or set
 
 ## PCB fabrication packages
 
-Before packaging, manually regenerate and review all fabrication outputs and
-documentation from the PCB source projects. In particular, regenerate the
-KiCad fabrication and documentation outputs for the WiFi host PCB. This script
-does not run KiCad, Altium Designer, design-rule checks, or output jobs.
+This script packages existing fabrication outputs and documentation.
 
-Package the Acquisition PCB and WiFi host PCB:
+Run the packager from the repository root.
 
 ```powershell
 uv run --project sw python scripts/package_pcb_releases.py
 ```
 
-The script reads only the `fabrication_outputs/` and `docs/` directories from
-the two PCB projects. It creates four ignored release artifacts:
+The script creates a versioned ZIP and a SHA-256 checksum in `releases/` for each configured PCB
+project. Each ZIP contains the existing `fabrication_outputs/`
+and `docs/` trees, the applicable license, and the changelog where configured.
+Run the command with `--help` for version and output directory options.
 
-```text
-releases/
-|-- wulpus-pro-max-acquisition-pcb-1.0.0.zip
-|-- wulpus-pro-max-acquisition-pcb-1.0.0.zip.sha256
-|-- wulpus-pro-max-wifi-host-pcb-1.0.1.zip
-`-- wulpus-pro-max-wifi-host-pcb-1.0.1.zip.sha256
-```
-
-The Acquisition PCB ZIP also contains `LICENSE_ETH`. The WiFi host PCB ZIP
-also contains `CHANGELOG.md` and `LICENSE`. No editable PCB source files,
-backup directories, firmware, or library files are included. Use
-`--acquisition-version`, `--wifi-host-version`, or `--output-dir` to override
-the defaults. The WiFi host version must match its latest changelog release.
-
-## Installing release packages
+## Installing firmware release packages
 
 This directory only documents development and packaging utilities. For the
 supported graphical ESP32 and MSP430 update workflow, follow the
