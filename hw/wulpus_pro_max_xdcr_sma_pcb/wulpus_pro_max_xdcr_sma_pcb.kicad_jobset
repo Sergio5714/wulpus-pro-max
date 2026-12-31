@@ -270,7 +270,7 @@
         "plot_footprint_values": true,
         "plot_pad_numbers": false,
         "plot_ref_des": true,
-        "scale": 1.0,
+        "scale": 4.0,
         "single_document": true,
         "sketch_dnp_footprints_on_fab_layers": true,
         "sketch_pads_on_fab_layers": false,

@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.3*%
-%TF.CreationDate,2026-12-27T13:45:30+01:00*%
-%TF.ProjectId,wulpus_pro_max_xdcr_sma_pcb,77756c70-7573-45f7-9072-6f5f6d61785f,rev?*%
+%TF.CreationDate,2026-12-31T10:37:29+01:00*%
+%TF.ProjectId,wulpus_pro_max_xdcr_sma_pcb,77756c70-7573-45f7-9072-6f5f6d61785f,v1.0.0*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX45Y45*%
 G04 Gerber Fmt 4.5, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-27 13:45:30*
+G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-31 10:37:29*
 %MOMM*%
 %LPD*%
 G01*

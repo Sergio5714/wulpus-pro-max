@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "WULPUS Pro Max XDCR SMA Adapter")
-		(date "2026-12-27")
+		(date "2026-12-31")
 		(rev "v1.0.0")
 		(comment 2 "Author: Sergei Vostrikov")
 	)

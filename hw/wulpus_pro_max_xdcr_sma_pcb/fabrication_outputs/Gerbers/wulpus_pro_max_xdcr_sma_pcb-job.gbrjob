@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.3"
     },
-    "CreationDate": "2026-12-27T13:45:30+01:00"
+    "CreationDate": "2026-12-31T10:37:29+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "wulpus_pro_max_xdcr_sma_pcb",
       "GUID": "77756c70-7573-45f7-9072-6f5f6d61785f",
-      "Revision": "rev?"
+      "Revision": "v1.0.0"
     },
     "Size": {
       "X": 35.05,
