@@ -239,7 +239,7 @@
       "type": "pcb_export_pos"
     },
     {
-      "description": "Assembly Drawings",
+      "description": "Assembly Drawing - Top and Board Notes",
       "id": "460d8366-73dc-4b95-b2ea-e57104f18ff5",
       "settings": {
         "back_fp_property_popups": true,
@@ -254,7 +254,6 @@
         "front_fp_property_popups": true,
         "hide_dnp_footprints_on_fab_layers": false,
         "layers": [
-          "B.Fab",
           "F.Fab",
           "Dwgs.User"
         ],
@@ -263,7 +262,47 @@
         ],
         "mirror": false,
         "negative": false,
-        "output_filename": "wulpus_pro_max_xdcr_sma_pcb_assembly.pdf",
+        "output_filename": "wulpus_pro_max_xdcr_sma_pcb_assembly_top.pdf",
+        "pdf_gen_mode": "one-page-per-layer-one-file",
+        "pdf_metadata": true,
+        "plot_drawing_sheet": true,
+        "plot_footprint_values": true,
+        "plot_pad_numbers": false,
+        "plot_ref_des": true,
+        "scale": 4.0,
+        "single_document": true,
+        "sketch_dnp_footprints_on_fab_layers": true,
+        "sketch_pads_on_fab_layers": false,
+        "subtract_solder_mask_from_silk": false,
+        "use_drill_origin": false,
+        "variant": ""
+      },
+      "type": "pcb_export_pdf"
+    },
+    {
+      "description": "Assembly Drawing - Bottom",
+      "id": "3e562ae6-0112-454c-8764-f463c98e6e59",
+      "settings": {
+        "back_fp_property_popups": true,
+        "background_color": "rgb(255, 255, 255)",
+        "black_and_white": false,
+        "check_zones": false,
+        "color_theme": "",
+        "crossout_dnp_footprints_on_fab_layers": true,
+        "description": "",
+        "drawing_sheet": "",
+        "drill_shape": "none",
+        "front_fp_property_popups": true,
+        "hide_dnp_footprints_on_fab_layers": false,
+        "layers": [
+          "B.Fab"
+        ],
+        "layers_to_include_on_all_layers": [
+          "Edge.Cuts"
+        ],
+        "mirror": true,
+        "negative": false,
+        "output_filename": "wulpus_pro_max_xdcr_sma_pcb_assembly_bottom.pdf",
         "pdf_gen_mode": "one-page-per-layer-one-file",
         "pdf_metadata": true,
         "plot_drawing_sheet": true,
@@ -305,7 +344,8 @@
       "only": [
         "51cf993c-828d-4173-aaa6-d19d51118dbb",
         "9f306425-77ab-4e41-82b0-7ae51c3871a9",
-        "460d8366-73dc-4b95-b2ea-e57104f18ff5"
+        "460d8366-73dc-4b95-b2ea-e57104f18ff5",
+        "3e562ae6-0112-454c-8764-f463c98e6e59"
       ],
       "settings": {
         "output_path": "docs"

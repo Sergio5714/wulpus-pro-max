@@ -15,7 +15,7 @@ limitations under the License.
 
 SPDX-License-Identifier: Apache-2.0
 
-Package the acquisition and WiFi host PCB fabrication releases.
+Package the acquisition, WiFi host, and XDCR SMA PCB fabrication releases.
 """
 
 from __future__ import annotations
@@ -27,11 +27,12 @@ import re
 import zipfile
 
 
-DESCRIPTION = "Package the acquisition and WiFi host PCB fabrication releases."
+DESCRIPTION = __doc__.strip().splitlines()[-1]
 ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / "hw"
 ACQUISITION = HW / "wulpus_pro_acq_pcb_dev_board"
 WIFI_HOST = HW / "wulpus_wifi_host_pcb"
+XDCR_SMA = HW / "wulpus_pro_max_xdcr_sma_pcb"
 
 
 def latest_changelog_version(path: Path) -> str:
@@ -40,6 +41,20 @@ def latest_changelog_version(path: Path) -> str:
     if not match:
         raise ValueError(f"No semantic release heading found in {path}")
     return match.group(1)
+
+
+def check_kicad_revision(path: Path, version: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    # Match the root title block, rather than any embedded sheet or footprint.
+    title_block = re.search(r"^\t\(title_block\s*$([\s\S]*?)^\t\)", text, re.MULTILINE)
+    revision = re.search(r'^\s*\(rev "([^"]*)"\)', title_block[1], re.MULTILINE) if title_block else None
+    if revision is None:
+        raise SystemExit(f"{path.name}: missing title block revision (expected {version})")
+    if revision[1].removeprefix("v") != version:
+        raise SystemExit(
+            f"{path.name}: title block revision {revision[1]!r} does not match "
+            f"the CHANGELOG release {version}"
+        )
 
 
 def files_below(directory: Path) -> list[Path]:
@@ -82,6 +97,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=DESCRIPTION)
     parser.add_argument("--acquisition-version", default="1.0.0")
     parser.add_argument(
+        "--xdcr-sma-version",
+        default=latest_changelog_version(XDCR_SMA / "CHANGELOG.md"),
+    )
+    parser.add_argument(
         "--wifi-host-version",
         default=latest_changelog_version(WIFI_HOST / "CHANGELOG.md"),
     )
@@ -92,16 +111,24 @@ def main() -> None:
     for name, value in (
         ("acquisition", args.acquisition_version),
         ("WiFi host", args.wifi_host_version),
+        ("XDCR SMA", args.xdcr_sma_version),
     ):
         if not version_pattern.fullmatch(value):
             raise SystemExit(f"Invalid {name} PCB version: {value}")
 
-    recorded_wifi_version = latest_changelog_version(WIFI_HOST / "CHANGELOG.md")
-    if args.wifi_host_version != recorded_wifi_version:
-        raise SystemExit(
-            f"WiFi host version {args.wifi_host_version} does not match the latest "
-            f"CHANGELOG release {recorded_wifi_version}"
-        )
+    for name, project, version in (
+        ("WiFi host", WIFI_HOST, args.wifi_host_version),
+        ("XDCR SMA", XDCR_SMA, args.xdcr_sma_version),
+    ):
+        recorded_version = latest_changelog_version(project / "CHANGELOG.md")
+        if version != recorded_version:
+            raise SystemExit(
+                f"{name} version {version} does not match the latest "
+                f"CHANGELOG release {recorded_version}"
+            )
+
+    for extension in (".kicad_pcb", ".kicad_sch"):
+        check_kicad_revision(XDCR_SMA / (XDCR_SMA.name + extension), args.xdcr_sma_version)
 
     packages = (
         (
@@ -115,6 +142,13 @@ def main() -> None:
             args.output_dir
             / f"wulpus-pro-max-wifi-host-pcb-{args.wifi_host_version}.zip",
             WIFI_HOST,
+            HW / "LICENSE",
+            True,
+        ),
+        (
+            args.output_dir
+            / f"wulpus-pro-max-xdcr-sma-pcb-{args.xdcr_sma_version}.zip",
+            XDCR_SMA,
             HW / "LICENSE",
             True,
         ),
